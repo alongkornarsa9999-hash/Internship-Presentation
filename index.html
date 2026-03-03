@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>นายอลงกรณ์ อาส่า 671894019</title>
+    
+    <!-- เพิ่ม Favicon/Logo ที่ URL -->
+    <link rel="icon" href="https://i.postimg.cc/CxSpJqzD/d-sin-th-y-ngmi-di-t-ngch-x-(40).png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Sarabun (Formal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        accent: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow: hidden; /* Prevent scrolling, act like a presentation */
+        }
+
+        /* Slide Container */
+        #presentation-area {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+        }
+
+        /* Slide Base Style */
+        .slide {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            z-index: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem 10%;
+        }
+
+        /* Active Slide */
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hide elements initially */
+        .stagger-1, .stagger-2, .stagger-3, .stagger-4, .stagger-5 { 
+            opacity: 0; 
+        }
+
+        /* Trigger animations only when slide is active */
+        .slide.active .stagger-1 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.1s; }
+        .slide.active .stagger-2 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.25s; }
+        .slide.active .stagger-3 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.4s; }
+        .slide.active .stagger-4 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.55s; }
+        .slide.active .stagger-5 { animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; animation-delay: 0.7s; }
+
+
+        /* Controls */
+        .controls {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.7);
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-nav {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-nav:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #38bdf8;
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: #38bdf8;
+            transform: scale(1.3);
+        }
+
+        /* Progress Bar */
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #38bdf8;
+            z-index: 50;
+            transition: width 0.3s ease;
+        }
+        
+        /* Utility for content layout */
+        .content-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5); 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.5); 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(56, 189, 248, 0.8); 
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Progress Bar -->
+    <div id="progress-bar" style="width: 0%;"></div>
+
+    <div id="presentation-area">
+        
+        <!-- Slide 1: Cover -->
+        <div class="slide active">
+            <div class="text-center max-w-4xl mx-auto">
+                <div class="inline-flex items-center justify-center p-4 bg-brand-900/50 border border-brand-500/30 rounded-full mb-6 stagger-1 shadow-lg">
+                    <i data-lucide="graduation-cap" class="w-16 h-16 text-accent-400"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight stagger-2 tracking-wide">
+                    รายงานผลการฝึกประสบการณ์วิชาชีพ
+                </h1>
+                <div class="space-y-4 text-slate-300 text-lg md:text-xl bg-slate-800/50 p-8 rounded-2xl border border-slate-700 backdrop-blur-sm stagger-3 shadow-xl">
+                    <p class="font-semibold text-2xl text-white">นายอลงกรณ์ อาส่า</p>
+                    <p>รหัสนักศึกษา: 671894019</p>
+                    <p class="text-brand-400 font-medium">สาขาวิชา เทคโนโลยีดิจิทัลเพื่อธุรกิจ</p>
+                    <hr class="border-slate-700 my-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left mt-4">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-accent-400 shrink-0 mt-1"></i>
+                            <div>
+                                <span class="block text-sm text-slate-400">สถานที่ฝึกงาน</span>
+                                <span class="font-medium text-white">โรงเรียนนานาชาติคริสเตียนเชียงราย</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="monitor-check" class="w-6 h-6 text-accent-400 shrink-0 mt-1"></i>
+                            <div>
+                                <span class="block text-sm text-slate-400">ตำแหน่ง / หน้าที่</span>
+                                <span class="font-medium text-white">ฝึกงานด้าน IT ของโรงเรียน</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 md:col-span-2">
+                            <i data-lucide="calendar" class="w-6 h-6 text-accent-400 shrink-0 mt-1"></i>
+                            <div>
+                                <span class="block text-sm text-slate-400">ระยะเวลาการฝึกงาน</span>
+                                <span class="font-medium text-white">27 ตุลาคม 2568 — 27 กุมภาพันธ์ 2569</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-8 text-slate-500 animate-pulse text-sm stagger-4">กดปุ่มลูกศรขวา หรือคลิกปุ่มด้านล่างเพื่อเริ่ม</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: 1. เบื้องต้นของหน่วยงาน -->
+        <div class="slide">
+            <div class="content-card max-h-[85vh] overflow-y-auto custom-scroll">
+                <div class="flex items-center gap-4 mb-8 sticky top-0 bg-slate-800/90 py-2 z-10 rounded-lg px-4 -mx-4 -mt-4 border-b border-slate-700/50 backdrop-blur-md stagger-1">
+                    <div class="bg-brand-600 p-3 rounded-lg text-white shadow-md">
+                        <i data-lucide="building-2" class="w-8 h-8 text-accent-400"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white tracking-wide">1. ข้อมูลเบื้องต้นของหน่วยงาน</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                    <div class="lg:col-span-3 space-y-6 stagger-2">
+                        <h3 class="text-2xl font-semibold text-brand-400 mb-4 border-l-4 border-brand-500 pl-3">ประวัติและความเป็นมา</h3>
+                        
+                        <div class="relative border-l-2 border-brand-500/50 pl-6 space-y-8 ml-3">
+                            <div class="relative">
+                                <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-accent-400 ring-4 ring-slate-800"></div>
+                                <h4 class="text-xl font-bold text-white">พ.ศ. 2541 (ค.ศ. 1998)</h4>
+                                <p class="text-slate-300 mt-2 text-lg">เริ่มต้นจากการเป็นกลุ่มโฮมสคูลขนาดเล็ก ภายใต้ชื่อ <strong>"Family Learning Center"</strong></p>
+                            </div>
+                            
+                            <div class="relative">
+                                <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-accent-400 ring-4 ring-slate-800"></div>
+                                <h4 class="text-xl font-bold text-white">พ.ศ. 2550 (ค.ศ. 2007)</h4>
+                                <p class="text-slate-300 mt-2 text-lg">จดทะเบียนจัดตั้งโครงการโรงเรียนภายใต้ <strong>มูลนิธิการศึกษาคริสเตียนแห่งประเทศไทย</strong></p>
+                            </div>
+                            
+                            <div class="relative">
+                                <div class="absolute -left-[33px] top-1 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-slate-800 shadow-[0_0_10px_rgba(56,189,248,0.5)]"></div>
+                                <h4 class="text-xl font-bold text-white">ปลายปี พ.ศ. 2554 (ค.ศ. 2011)</h4>
+                                <p class="text-slate-300 mt-2 text-lg">ดำเนินการซื้อที่ดิน สร้างแคมปัสปัจจุบัน และเปิดใช้งานอย่างเป็นทางการ</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-2 flex flex-col gap-6">
+                        <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 shadow-lg stagger-3">
+                            <h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+                                <i data-lucide="info" class="w-6 h-6 text-brand-400"></i> ข้อมูลทั่วไป
+                            </h3>
+                            <ul class="space-y-3 text-sm lg:text-base text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-500 shrink-0 mt-0.5"></i>
+                                    <span><strong class="text-white">ระดับชั้นที่เปิดสอน:</strong> ตั้งแต่ระดับก่อนวัยเรียน (Preschool) จนถึงระดับมัธยมศึกษาตอนปลาย (Grade 12)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-500 shrink-0 mt-0.5"></i>
+                                    <span><strong class="text-white">หลักสูตร:</strong> จัดการเรียนการสอนด้วยหลักสูตรอเมริกัน (American Curriculum)</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-accent-500 shrink-0 mt-0.5"></i>
+                                    <span><strong class="text-white">ภาษาที่ใช้:</strong> ภาษาอังกฤษเป็นภาษาหลักในการเรียนการสอน</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 shadow-lg stagger-4">
+                            <div class="text-center mb-4">
+                                <div class="inline-flex items-center justify-center p-3 bg-brand-900/50 text-brand-400 rounded-full mb-3 border border-brand-500/30">
+                                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white">การรับรองมาตรฐานสากล</h3>
+                            </div>
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <span class="px-3 py-1.5 bg-slate-700 text-white text-sm rounded-lg font-medium shadow-md border border-slate-600">WASC</span>
+                                <span class="px-3 py-1.5 bg-slate-700 text-white text-sm rounded-lg font-medium shadow-md border border-slate-600">ACSI</span>
+                                <span class="px-3 py-1.5 bg-slate-700 text-white text-sm rounded-lg font-medium shadow-md border border-slate-600">สมศ. (ONESQA)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: 2. งานที่ได้รับมอบหมาย -->
+        <div class="slide">
+            <div class="content-card max-h-[85vh] overflow-y-auto custom-scroll">
+                <div class="flex items-center gap-4 mb-8 sticky top-0 bg-slate-800/90 py-2 z-10 rounded-lg px-4 -mx-4 -mt-4 border-b border-slate-700/50 backdrop-blur-md stagger-1">
+                    <div class="bg-brand-600 p-3 rounded-lg text-white shadow-md">
+                        <i data-lucide="clipboard-list" class="w-8 h-8 text-accent-400"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white tracking-wide">2. งานที่ได้รับมอบหมาย</h2>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-brand-500 transition-all group hover:-translate-y-1 stagger-2">
+                        <div class="w-12 h-12 bg-blue-500/20 text-blue-400 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="cpu" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-1">ซ่อมบำรุงฮาร์ดแวร์</h3>
+                        <p class="text-sm text-slate-400">ตรวจเช็คและซ่อมแซมอุปกรณ์คอมพิวเตอร์</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-green-500 transition-all group hover:-translate-y-1 stagger-2">
+                        <div class="w-12 h-12 bg-green-500/20 text-green-400 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="download" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-1">การลงโปรแกรม</h3>
+                        <p class="text-sm text-slate-400">ติดตั้ง OS และซอฟต์แวร์ที่จำเป็นสำหรับการเรียนการสอน</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-purple-500 transition-all group hover:-translate-y-1 stagger-3">
+                        <div class="w-12 h-12 bg-purple-500/20 text-purple-400 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="network" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-1">ดูแลระบบเครือข่าย</h3>
+                        <p class="text-sm text-slate-400">ดูแล Network ภายใน และแก้ไขปัญหาอินเทอร์เน็ต</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-amber-500 transition-all group hover:-translate-y-1 stagger-3">
+                        <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="laptop" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-1">เปลี่ยนจอ Chromebook</h3>
+                        <p class="text-sm text-slate-400">ถอดประกอบและเปลี่ยนอะไหล่หน้าจอของนักเรียน</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-cyan-500 transition-all group hover:-translate-y-1 stagger-4">
+                        <div class="w-12 h-12 bg-cyan-500/20 text-cyan-400 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="cable" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-1">เดินสายแลน (LAN)</h3>
+                        <p class="text-sm text-slate-400">ติดตั้งและเข้าหัวสายสัญญาณเครือข่าย</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-pink-500 transition-all group hover:-translate-y-1 stagger-4">
+                        <div class="w-12 h-12 bg-pink-500/20 text-pink-400 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="speaker" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-1">ติดตั้งลำโพง</h3>
+                        <p class="text-sm text-slate-400">ติดตั้งระบบเสียงและอุปกรณ์มัลติมีเดีย</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-indigo-500 transition-all group hover:-translate-y-1 stagger-5">
+                        <div class="w-12 h-12 bg-indigo-500/20 text-indigo-400 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="layout-template" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-1">สร้างเว็บไซต์</h3>
+                        <p class="text-sm text-slate-400">พัฒนาและออกแบบเว็บไซต์ตามที่ได้รับมอบหมาย</p>
+                    </div>
+
+                    <div class="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-emerald-500 transition-all group hover:-translate-y-1 stagger-5">
+                        <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-lg flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i data-lucide="monitor-play" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-1">สร้างเว็บ Scoreboard</h3>
+                        <p class="text-sm text-slate-400">พัฒนาระบบกระดานคะแนนสำหรับกิจกรรมต่างๆ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: 3. ประสบการณ์ที่ได้รับ -->
+        <div class="slide">
+            <div class="content-card max-h-[85vh] overflow-y-auto custom-scroll">
+                <div class="flex items-center gap-4 mb-8 sticky top-0 bg-slate-800/90 py-2 z-10 rounded-lg px-4 -mx-4 -mt-4 border-b border-slate-700/50 backdrop-blur-md stagger-1">
+                    <div class="bg-brand-600 p-3 rounded-lg text-white shadow-md">
+                        <i data-lucide="award" class="w-8 h-8 text-accent-400"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white tracking-wide">3. ประสบการณ์ที่ได้รับ</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex gap-4 p-6 bg-slate-800/60 rounded-xl border border-slate-700 hover:bg-slate-800 transition-colors stagger-2">
+                        <div class="shrink-0 mt-1">
+                            <div class="w-10 h-10 bg-brand-900/50 border border-brand-500/30 text-accent-400 rounded-full flex items-center justify-center font-bold text-lg">1</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">ทักษะฮาร์ดแวร์และซอฟต์แวร์</h3>
+                            <p class="text-slate-300 text-base leading-relaxed">
+                                ได้รับประสบการณ์จริงในการซ่อมบำรุงฮาร์ดแวร์ และการแก้ไขปัญหาซอฟต์แวร์ต่างๆ อย่างเป็นระบบ (Troubleshooting)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 p-6 bg-slate-800/60 rounded-xl border border-slate-700 hover:bg-slate-800 transition-colors stagger-3">
+                        <div class="shrink-0 mt-1">
+                            <div class="w-10 h-10 bg-brand-900/50 border border-brand-500/30 text-accent-400 rounded-full flex items-center justify-center font-bold text-lg">2</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">การบริหารจัดการเครือข่าย</h3>
+                            <p class="text-slate-300 text-base leading-relaxed">
+                                มีความเข้าใจในระบบเครือข่าย (Network) ภายในองค์กรขนาดใหญ่ และการดูแลโครงสร้างพื้นฐานด้านไอทีสำหรับสถานศึกษา
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 p-6 bg-slate-800/60 rounded-xl border border-slate-700 hover:bg-slate-800 transition-colors stagger-4">
+                        <div class="shrink-0 mt-1">
+                            <div class="w-10 h-10 bg-brand-900/50 border border-brand-500/30 text-accent-400 rounded-full flex items-center justify-center font-bold text-lg">3</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">ซอฟต์แวร์เฉพาะทาง</h3>
+                            <p class="text-slate-300 text-base leading-relaxed">
+                                ได้เรียนรู้การใช้งานระบบหรือซอฟต์แวร์เฉพาะทางที่โรงเรียนใช้ เช่น ระบบจัดการการเรียนการสอน (LMS - Learning Management System)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 p-6 bg-slate-800/60 rounded-xl border border-slate-700 hover:bg-slate-800 transition-colors stagger-5">
+                        <div class="shrink-0 mt-1">
+                            <div class="w-10 h-10 bg-brand-900/50 border border-brand-500/30 text-accent-400 rounded-full flex items-center justify-center font-bold text-lg">4</div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">การสื่อสารและภาษาอังกฤษ</h3>
+                            <p class="text-slate-300 text-base leading-relaxed">
+                                ได้พัฒนาทักษะการสื่อสาร โดยเฉพาะการอธิบายปัญหาทางเทคนิคให้ผู้ใช้งานทั่วไป (ครูและนักเรียน) เข้าใจได้ง่าย รวมถึงได้ฝึกฝนทักษะภาษาอังกฤษ
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: 4. ปัญหาและอุปสรรค -->
+        <div class="slide">
+            <div class="content-card max-h-[85vh] overflow-y-auto custom-scroll">
+                <div class="flex items-center gap-4 mb-8 sticky top-0 bg-slate-800/90 py-2 z-10 rounded-lg px-4 -mx-4 -mt-4 border-b border-slate-700/50 backdrop-blur-md stagger-1">
+                    <div class="bg-red-600 p-3 rounded-lg text-white shadow-md">
+                        <i data-lucide="alert-triangle" class="w-8 h-8 text-white"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white tracking-wide">4. ปัญหาและอุปสรรค</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <div class="flex gap-4 p-6 bg-slate-800/80 rounded-xl border border-slate-700 shadow-lg stagger-2">
+                        <div class="mt-1">
+                            <i data-lucide="laptop-2" class="w-6 h-6 text-red-400"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold text-white mb-3">ความหลากหลายของระบบและอุปกรณ์</h4>
+                            <p class="text-slate-300 text-base mb-2">
+                                <strong class="text-red-400">ปัญหา:</strong> ผู้ใช้งานมีทั้งระบบ Windows, macOS และ ChromeOS (Chromebook) ทำให้วิธีการแก้ปัญหาในแต่ละอุปกรณ์แตกต่างกันและมีความซับซ้อนเฉพาะตัว
+                            </p>
+                            <p class="text-slate-300 text-base">
+                                <strong class="text-green-400">การแก้ไข:</strong> ค้นคว้าข้อมูลเพิ่มเติมจากคู่มือและอินเทอร์เน็ต สอบถามคำแนะนำจากพี่เลี้ยง และจดบันทึกขั้นตอนการแก้ปัญหาไว้เป็นคู่มือส่วนตัว
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: 5. รูปภาพการทำงาน (UPDATED WITH URL & BROWSER MOCKUP) -->
+        <div class="slide">
+            <div class="content-card max-h-[85vh] overflow-y-auto custom-scroll">
+                <div class="flex items-center gap-4 mb-8 sticky top-0 bg-slate-800/90 py-2 z-10 rounded-lg px-4 -mx-4 -mt-4 border-b border-slate-700/50 backdrop-blur-md stagger-1">
+                    <div class="bg-brand-600 p-3 rounded-lg text-white shadow-md">
+                        <i data-lucide="images" class="w-8 h-8 text-accent-400"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white tracking-wide">5. รูปภาพการทำงาน</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Image 1 -->
+                    <div class="group flex flex-col bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg stagger-2 transition-transform hover:-translate-y-1">
+                        <!-- Browser Header (URL Bar) -->
+                        <div class="bg-slate-900 px-3 py-2.5 flex items-center gap-3 border-b border-slate-700">
+                            <div class="flex gap-1.5 shrink-0">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="bg-slate-800 rounded text-[10px] sm:text-xs text-slate-400 px-3 py-1 flex-1 text-center truncate font-mono border border-slate-700/50 flex items-center justify-center gap-1.5">
+                                <i data-lucide="lock" class="w-3 h-3 text-slate-500"></i>
+                                https://intranet.school.ac.th/it/repair
+                            </div>
+                        </div>
+                        <!-- Image Content -->
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slate-800">
+                            <img src="https://i.postimg.cc/kXG432pH/dd629744_41eb_44df_8db4_d1ab30137cf1.jpg" alt="งานซ่อมบำรุงฮาร์ดแวร์" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1e293b/38bdf8?text=Image+Not+Found'">
+                            <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                <p class="text-white font-medium px-4 py-2 border border-white/20 rounded-lg bg-black/40">งานซ่อมบำรุงฮาร์ดแวร์</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 2 -->
+                    <div class="group flex flex-col bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg stagger-2 transition-transform hover:-translate-y-1">
+                        <div class="bg-slate-900 px-3 py-2.5 flex items-center gap-3 border-b border-slate-700">
+                            <div class="flex gap-1.5 shrink-0">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="bg-slate-800 rounded text-[10px] sm:text-xs text-slate-400 px-3 py-1 flex-1 text-center truncate font-mono border border-slate-700/50 flex items-center justify-center gap-1.5">
+                                <i data-lucide="lock" class="w-3 h-3 text-slate-500"></i>
+                                https://intranet.school.ac.th/it/network
+                            </div>
+                        </div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slate-800">
+                            <img src="https://i.postimg.cc/KY6qF3f9/5b95b706-aaad-4e3c-abda-944de288f275.jpg" alt="ดูแลระบบเครือข่าย" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1e293b/38bdf8?text=Image+Not+Found'">
+                            <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                <p class="text-white font-medium px-4 py-2 border border-white/20 rounded-lg bg-black/40">ดูแลระบบเครือข่าย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 3 -->
+                    <div class="group flex flex-col bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg stagger-3 transition-transform hover:-translate-y-1">
+                        <div class="bg-slate-900 px-3 py-2.5 flex items-center gap-3 border-b border-slate-700">
+                            <div class="flex gap-1.5 shrink-0">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="bg-slate-800 rounded text-[10px] sm:text-xs text-slate-400 px-3 py-1 flex-1 text-center truncate font-mono border border-slate-700/50 flex items-center justify-center gap-1.5">
+                                <i data-lucide="lock" class="w-3 h-3 text-slate-500"></i>
+                                https://dev.school.ac.th/projects/web
+                            </div>
+                        </div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slate-800">
+                            <img src="https://i.postimg.cc/ryQmP1fL/799e0655_3bf6_4b53_9175_a7c8530c6bef.jpg" alt="สร้างเว็บไซต์" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1e293b/38bdf8?text=Image+Not+Found'">
+                            <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                <p class="text-white font-medium px-4 py-2 border border-white/20 rounded-lg bg-black/40">สร้างเว็บไซต์และ Scoreboard</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 4 -->
+                    <div class="group flex flex-col bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg stagger-3 transition-transform hover:-translate-y-1">
+                        <div class="bg-slate-900 px-3 py-2.5 flex items-center gap-3 border-b border-slate-700">
+                            <div class="flex gap-1.5 shrink-0">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="bg-slate-800 rounded text-[10px] sm:text-xs text-slate-400 px-3 py-1 flex-1 text-center truncate font-mono border border-slate-700/50 flex items-center justify-center gap-1.5">
+                                <i data-lucide="lock" class="w-3 h-3 text-slate-500"></i>
+                                https://Multimedia.school.ac.th/it/audio
+                            </div>
+                        </div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slate-800">
+                            <img src="https://i.postimg.cc/J40nVsFw/95c55bb0_1aef_480a_b67c_f163e6d6defb.jpg" alt="ติดตั้งอุปกรณ์มัลติมีเดีย" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1e293b/38bdf8?text=Image+Not+Found'">
+                            <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                <p class="text-white font-medium px-4 py-2 border border-white/20 rounded-lg bg-black/40">ติดตั้งอุปกรณ์มัลติมีเดีย</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 5 -->
+                    <div class="group flex flex-col bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg stagger-4 transition-transform hover:-translate-y-1">
+                        <div class="bg-slate-900 px-3 py-2.5 flex items-center gap-3 border-b border-slate-700">
+                            <div class="flex gap-1.5 shrink-0">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="bg-slate-800 rounded text-[10px] sm:text-xs text-slate-400 px-3 py-1 flex-1 text-center truncate font-mono border border-slate-700/50 flex items-center justify-center gap-1.5">
+                                <i data-lucide="lock" class="w-3 h-3 text-slate-500"></i>
+                                https://support.school.ac.th/tickets
+                            </div>
+                        </div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slate-800">
+                            <img src="https://i.postimg.cc/gkjJFx7b/254cab99_1aa1_4dc0_8b1b_9318ef1dcf89.jpg" alt="IT Support" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1e293b/38bdf8?text=Image+Not+Found'">
+                            <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                <p class="text-white font-medium px-4 py-2 border border-white/20 rounded-lg bg-black/40">IT Support ให้กับบุคลากร</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image 6 -->
+                    <div class="group flex flex-col bg-slate-800 rounded-xl overflow-hidden border border-slate-700 shadow-lg stagger-4 transition-transform hover:-translate-y-1">
+                        <div class="bg-slate-900 px-3 py-2.5 flex items-center gap-3 border-b border-slate-700">
+                            <div class="flex gap-1.5 shrink-0">
+                                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                            </div>
+                            <div class="bg-slate-800 rounded text-[10px] sm:text-xs text-slate-400 px-3 py-1 flex-1 text-center truncate font-mono border border-slate-700/50 flex items-center justify-center gap-1.5">
+                                <i data-lucide="lock" class="w-3 h-3 text-slate-500"></i>
+                                https://gallery.school.ac.th/team
+                            </div>
+                        </div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-slate-800">
+                            <img src="https://i.postimg.cc/HWBxhw61/42ea393b_64f0_4744_881a_89e8a70958c2.jpg" alt="บรรยากาศการทำงาน" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" onerror="this.src='https://placehold.co/800x600/1e293b/38bdf8?text=Image+Not+Found'">
+                            <div class="absolute inset-0 bg-slate-900/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-sm">
+                                <p class="text-white font-medium px-4 py-2 border border-white/20 rounded-lg bg-black/40">ทีมงาน</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: 6. ข้อเสนอแนะเกี่ยวกับหน่วยงาน -->
+        <div class="slide">
+            <div class="content-card max-h-[85vh] overflow-y-auto custom-scroll">
+                <div class="flex items-center gap-4 mb-8 sticky top-0 bg-slate-800/90 py-2 z-10 rounded-lg px-4 -mx-4 -mt-4 border-b border-slate-700/50 backdrop-blur-md stagger-1">
+                    <div class="bg-brand-600 p-3 rounded-lg text-white shadow-md">
+                        <i data-lucide="lightbulb" class="w-8 h-8 text-accent-400"></i>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white tracking-wide">6. ข้อเสนอแนะเกี่ยวกับหน่วยงาน</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-6 stagger-2">
+                        <div class="bg-slate-800/80 p-6 rounded-xl border border-slate-700 shadow-lg h-full">
+                            <h3 class="text-xl font-semibold text-brand-400 mb-4 flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-6 h-6"></i> การจัดทำคู่มือเบื้องต้น (User Manual)
+                            </h3>
+                            <p class="text-slate-300 text-base leading-relaxed">
+                                ควรมีการจัดทำคู่มือการแก้ไขปัญหา IT เบื้องต้น แจกจ่ายให้กับบุคลากรและครู เพื่อให้สามารถแก้ไขปัญหาเฉพาะหน้าเบื้องต้นได้เองด้วยความรวดเร็ว ซึ่งจะช่วยลดปริมาณงานของแผนก IT ลงได้ และช่วยเพิ่มประสิทธิภาพในการสอนของบุคลากรได้อย่างต่อเนื่อง
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gradient-to-br from-brand-900/50 to-slate-800 rounded-xl p-8 flex flex-col justify-center items-center text-center border border-brand-800 shadow-lg stagger-3">
+                        <i data-lucide="thumbs-up" class="w-16 h-16 text-accent-400 mb-4 drop-shadow-[0_0_10px_rgba(251,191,36,0.3)]"></i>
+                        <h3 class="text-2xl font-bold text-white mb-3">ความประทับใจ</h3>
+                        <p class="text-slate-300 text-base leading-relaxed">
+                            ขอขอบพระคุณโรงเรียนนานาชาติคริสเตียนเชียงราย และพี่ๆ ทีมงาน IT ทุกท่าน ที่ให้โอกาสในการฝึกงาน ให้คำแนะนำ และดูแลเป็นอย่างดีตลอดระยะเวลาที่ผ่านมา ทำให้ได้รับประสบการณ์ที่มีคุณค่าในการต่อยอดวิชาชีพต่อไปในอนาคต
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: End -->
+        <div class="slide">
+            <div class="text-center max-w-2xl mx-auto">
+                <div class="inline-flex items-center justify-center p-6 bg-brand-900/50 border border-brand-500/30 rounded-full mb-8 stagger-1 shadow-xl">
+                    <i data-lucide="check-circle" class="w-20 h-20 text-accent-400"></i>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 tracking-wider stagger-2">ขอขอบคุณครับ</h1>
+                
+                <div class="p-4 bg-slate-800/50 border border-slate-700 rounded-xl stagger-4">
+                    <p class="text-brand-400 text-xl font-medium">Q & A / คำถามและข้อเสนอแนะ</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <button id="btn-prev" class="btn-nav" aria-label="Previous Slide">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <div class="slide-dots" id="dot-container">
+            <!-- Dots generated by JS -->
+        </div>
+        <button id="btn-next" class="btn-nav" aria-label="Next Slide">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Presentation Logic
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const dotContainer = document.getElementById('dot-container');
+        const progressBar = document.getElementById('progress-bar');
+
+        // Create Dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotContainer.appendChild(dot);
+        }
+        const dots = document.querySelectorAll('.dot');
+
+        function updateUI() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.remove('active');
+                    setTimeout(() => {
+                        slide.classList.add('active');
+                        const card = slide.querySelector('.content-card');
+                        if(card) card.scrollTop = 0;
+                    }, 10);
+                } else {
+                    slide.classList.remove('active');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+
+            const progress = ((currentSlide) / (totalSlides - 1)) * 100;
+            progressBar.style.width = `${progress}%`;
+
+            btnPrev.disabled = currentSlide === 0;
+            btnNext.disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateUI();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateUI();
+            }
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateUI();
+            }
+        }
+
+        btnNext.addEventListener('click', nextSlide);
+        btnPrev.addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        updateUI();
+    </script>
+</body>
+</html>
